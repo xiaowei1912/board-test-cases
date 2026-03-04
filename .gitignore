@@ -1,8 +1,12 @@
 # 测试报告和日志
 reports/
 logs/
+robot-results/
 *.log
 *.xml
+log.html
+report.html
+output.xml
 
 # 临时文件
 *.pyc

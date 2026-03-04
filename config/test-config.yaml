@@ -1,0 +1,33 @@
+# Windflex Test Cases Configuration
+board:
+  ip: "192.168.1.100"        # Override with env var BOARD_IP
+  ssh_port: 22
+  ssh_user: root
+  ssh_key: /root/.ssh/id_rsa
+
+hardware_service:
+  url: "http://hardware-service:8000"
+
+power:
+  model: "Non-programmable"  # Non-programmable or DLX-30V10AMP
+
+test_execution:
+  # Tags to always exclude when power is non-programmable
+  non_programmable_excludes:
+    - requires_power_control
+  # Default test output directory
+  output_dir: robot-results
+  # Default timeout per test (seconds)
+  timeout: 300
+
+process_monitor:
+  processes:
+    - name: powermanager
+      max_cpu_pct: 80
+      max_rss_mb: 100
+      stability_check_s: 10
+
+thresholds:
+  disk_usage_pct: 85
+  memory_available_pct: 10
+  load_average_1m: 10.0
